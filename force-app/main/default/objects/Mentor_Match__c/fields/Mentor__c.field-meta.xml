@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mentor__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Pairs a mentor with a youth. Created for the Northgate case</description>
+    <label>Mentor</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Matches as Mentor</relationshipLabel>
+    <relationshipName>Matches_As_Mentor</relationshipName>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,350 @@
+RELEVANT OBJECTS:
+ApexTypeImplementor
+AssetRelationship
+Benefit
+BenefitAssignment
+BenefitAssignmentAsset
+BenefitDisbursement
+BenefitItemCode
+BenefitManagementRecertification__c
+BenefitProduct
+BenefitPrvdSearchableFld
+BenefitSchedule
+BenefitScheduleAssignment
+BenefitSession
+BenefitSpecialty
+BenefitType
+CalcProcStepRelationship
+CarePlanTemplateBenefit
+CaseProgram
+ChannelProgram
+ChannelProgramLevel
+ChannelProgramMember
+ContentTaxonomyTermRelationshipType
+Mentor_Match__c
+Mentoring_Meeting__c
+PartyCategory
+PartyConsent
+PartyExpense
+PartyFinancialAsset
+PartyIncome
+PartyPhilanthropicAssessment
+PartyPhilanthropicIndicator
+PartyPhilanthropicMilestone
+PartyPhilanthropicOccurrence
+PartyPhilanthropicRsrchPrfl
+PartyProfile
+PartyProfileAddress
+PartyRelationshipGroup
+PartyRoleRelation
+PositionBenefit
+Program
+ProgramCohort
+ProgramCohortMember
+ProgramEnrlEligibilityCrit
+ProgramEnrollment
+ProgramRecommendationRule
+RelationshipDomain
+RelationshipInfo
+ThirdPartyAccountLink
+VisitedParty
+
+== ProgramEnrollment ==
+Id (id)
+OwnerId (reference) -> Group|User
+IsDeleted (boolean)
+Name (string)
+CreatedDate (datetime)
+CreatedById (reference) -> User
+LastModifiedDate (datetime)
+LastModifiedById (reference) -> User
+SystemModstamp (datetime)
+LastViewedDate (datetime)
+LastReferencedDate (datetime)
+ProgramId (reference) -> Program
+Status (picklist)
+AccountId (reference) -> Account
+ContactId (reference) -> Contact
+ApplicationDate (date)
+StartDate (date)
+EndDate (date)
+CurrentMonthDisbCount (double)
+CurrentYearDisbCount (double)
+PreviousMonthDisbCount (double)
+PreviousYearDisbCount (double)
+IsAnonymous (boolean)
+IsActive (boolean)
+SessionsAttendedCount (int)
+SessionsAbsentCount (int)
+SessionsAttendanceRate (percent)
+EligibilityLastVerifiedDate (date)
+
+== Program ==
+Id (id)
+OwnerId (reference) -> Group|User
+IsDeleted (boolean)
+Name (string)
+CreatedDate (datetime)
+CreatedById (reference) -> User
+LastModifiedDate (datetime)
+LastModifiedById (reference) -> User
+SystemModstamp (datetime)
+LastViewedDate (datetime)
+LastReferencedDate (datetime)
+StartDate (date)
+EndDate (date)
+Status (picklist)
+Summary (string)
+AdditionalContext (textarea)
+TotalEnrolleeCount (double)
+ActiveEnrolleeCount (double)
+CurrentMonthDisbCount (double)
+CurrentYearDisbCount (double)
+PreviousMonthDisbCount (double)
+PreviousYearDisbCount (double)
+UsageType (picklist)
+ParentProgramId (reference) -> Program
+ActionPlanTemplateId (reference) -> ActionPlanTemplate
+
+== Benefit ==
+Id (id)
+IsDeleted (boolean)
+Name (string)
+CreatedDate (datetime)
+CreatedById (reference) -> User
+LastModifiedDate (datetime)
+LastModifiedById (reference) -> User
+SystemModstamp (datetime)
+LastViewedDate (datetime)
+LastReferencedDate (datetime)
+BenefitTypeId (reference) -> BenefitType
+UnitId (reference) -> UnitOfMeasure
+IsActive (boolean)
+StartDateTime (datetime)
+EndDateTime (datetime)
+BenefitStatus (picklist)
+EnrollmentCount (int)
+MinBenefitAmount (currency)
+MaxBenefitAmount (currency)
+BenefitManagerId (reference) -> User
+Description (textarea)
+GoalDefinitionId (reference) -> GoalDefinition
+ProgramId (reference) -> Program
+CurrentYearAssignedQty (double)
+PreviousYearAssignedQty (double)
+CurrentMonthDisbursedQty (double)
+CurrentYearDisbursedQty (double)
+PreviousYearDisbursedQty (double)
+PreviousMonthDisbursedQty (double)
+BnftDisbFieldSetApiName (string)
+EligibilityExpressionSetId (reference) -> ExpressionSet
+EligibleAmountExpressionSetId (reference) -> ExpressionSet
+
+== BenefitSchedule ==
+Id (id)
+OwnerId (reference) -> Group|User
+IsDeleted (boolean)
+Name (string)
+CreatedDate (datetime)
+CreatedById (reference) -> User
+LastModifiedDate (datetime)
+LastModifiedById (reference) -> User
+SystemModstamp (datetime)
+LastViewedDate (datetime)
+LastReferencedDate (datetime)
+BenefitId (reference) -> Benefit
+MaximumParticipantCount (int)
+Description (textarea)
+FirstSessionStartDateTime (datetime)
+FirstSessionEndDateTime (datetime)
+DefaultBenefitQuantity (double)
+PractitionerFacilityId (reference) -> HealthcarePractitionerFacility
+ApprovalStatus (picklist)
+
+== BenefitSession ==
+Id (id)
+OwnerId (reference) -> Group|User
+IsDeleted (boolean)
+Name (string)
+CreatedDate (datetime)
+CreatedById (reference) -> User
+LastModifiedDate (datetime)
+LastModifiedById (reference) -> User
+SystemModstamp (datetime)
+LastViewedDate (datetime)
+LastReferencedDate (datetime)
+BenefitScheduleId (reference) -> BenefitSchedule
+StartDateTime (datetime)
+EndDateTime (datetime)
+Status (picklist)
+PractitionerFacilityId (reference) -> HealthcarePractitionerFacility
+AttendeesCount (int)
+AbsenteesCount (int)
+AttendanceRate (percent)
+
+== BenefitDisbursement ==
+Id (id)
+IsDeleted (boolean)
+Name (string)
+CreatedDate (datetime)
+CreatedById (reference) -> User
+LastModifiedDate (datetime)
+LastModifiedById (reference) -> User
+SystemModstamp (datetime)
+LastViewedDate (datetime)
+LastReferencedDate (datetime)
+BenefitAssignmentId (reference) -> BenefitAssignment
+RecipientId (reference) -> Account|Contact
+StartDate (datetime)
+EndDate (datetime)
+ActualCompletionDate (datetime)
+ApprovalStatus (picklist)
+BenefitSessionId (reference) -> BenefitSession
+DisbursedQuantity (double)
+Description (string)
+RecipientType (picklist)
+DisbursementStatus (picklist)
+ProgramEnrollmentId (reference) -> ProgramEnrollment
+RecipientCount (int)
+UnitOfMeasureId (reference) -> UnitOfMeasure
+ProviderFacilitySpecialtyId (reference) -> CareProviderFacilitySpecialty
+PractitionerFacilityId (reference) -> HealthcarePractitionerFacility
+CodeSetId (reference) -> CodeSet
+DisbursementMethod (picklist)
+Meal_Type__c (picklist)
+
+== BenefitAssignment ==
+Id (id)
+OwnerId (reference) -> Group|User
+IsDeleted (boolean)
+Name (string)
+CreatedDate (datetime)
+CreatedById (reference) -> User
+LastModifiedDate (datetime)
+LastModifiedById (reference) -> User
+SystemModstamp (datetime)
+LastViewedDate (datetime)
+LastReferencedDate (datetime)
+EnrolleeId (reference) -> Account|Contact
+BenefitId (reference) -> Benefit
+StartDateTime (datetime)
+EndDateTime (datetime)
+Status (picklist)
+EnrollmentCount (int)
+MinimumBenefitAmount (currency)
+MaximumBenefitAmount (currency)
+EntitlementAmount (currency)
+UnitOfMeasureId (reference) -> UnitOfMeasure
+Priority (picklist)
+ParentRecordId (reference) -> ApplicationForm|CarePlan|GoalAssignment|IndividualApplication|ProgramEnrollment
+TaskJobStatus (picklist)
+TaskJobStatusMessage (textarea)
+ProgramEnrollmentId (reference) -> ProgramEnrollment
+AssignmentDate (date)
+TerminationReason (picklist)
+TerminationNotificationDate (date)
+EligibilityDeterminationmethod (picklist)
+BenefitAssignmentSummary (textarea)
+BenefitAssignmentKeywords (textarea)
+
+== AccountContactRelation ==
+Id (id)
+AccountId (reference) -> Account
+ContactId (reference) -> Contact
+Roles (multipicklist)
+IsDirect (boolean)
+IsPrimaryMember (boolean)
+IsActive (boolean)
+StartDate (date)
+EndDate (date)
+IsDeleted (boolean)
+IsPrimaryGroup (boolean)
+IsIncludedInGroup (boolean)
+DataRollupCategories (multipicklist)
+IsExclFrHshldAutoNaming (boolean)
+HouseholdAutoNamingSequence (int)
+CreatedDate (datetime)
+CreatedById (reference) -> User
+LastModifiedDate (datetime)
+LastModifiedById (reference) -> User
+SystemModstamp (datetime)
+
+== PartyRelationshipGroup ==
+Id (id)
+IsDeleted (boolean)
+Name (string)
+CreatedDate (datetime)
+CreatedById (reference) -> User
+LastModifiedDate (datetime)
+LastModifiedById (reference) -> User
+SystemModstamp (datetime)
+LastViewedDate (datetime)
+LastReferencedDate (datetime)
+AccountId (reference) -> Account
+Category (picklist)
+PrimaryStreet (textarea)
+PrimaryCity (string)
+PrimaryState (string)
+PrimaryPostalCode (string)
+PrimaryCountry (string)
+PrimaryLatitude (double)
+PrimaryLongitude (double)
+PrimaryGeocodeAccuracy (picklist)
+PrimaryAddress (address)
+GroupIncome (currency)
+StartDate (date)
+EndDate (date)
+Status (picklist)
+GroupSize (int)
+Subtype (picklist)
+Description (textarea)
+Type (picklist)
+HousingType (picklist)
+IsExclFrHshldAutoNaming (boolean)
+
+== Account (Person*, custom, and Is* fields only) ==
+PersonContactId (reference)
+IsPersonAccount (boolean)
+PersonMailingStreet (textarea)
+PersonMailingCity (string)
+PersonMailingState (string)
+PersonMailingPostalCode (string)
+PersonMailingCountry (string)
+PersonMailingLatitude (double)
+PersonMailingLongitude (double)
+PersonMailingGeocodeAccuracy (picklist)
+PersonMailingAddress (address)
+PersonOtherStreet (textarea)
+PersonOtherCity (string)
+PersonOtherState (string)
+PersonOtherPostalCode (string)
+PersonOtherCountry (string)
+PersonOtherLatitude (double)
+PersonOtherLongitude (double)
+PersonOtherGeocodeAccuracy (picklist)
+PersonOtherAddress (address)
+PersonMobilePhone (phone)
+PersonHomePhone (phone)
+PersonOtherPhone (phone)
+PersonAssistantPhone (phone)
+PersonEmail (email)
+PersonTitle (string)
+PersonDepartment (string)
+PersonAssistantName (string)
+PersonLeadSource (picklist)
+PersonBirthdate (date)
+PersonLastCURequestDate (datetime)
+PersonLastCUUpdateDate (datetime)
+PersonEmailBouncedReason (string)
+PersonEmailBouncedDate (datetime)
+PersonIndividualId (reference)
+PersonMaritalStatus (picklist)
+PersonDeceasedDate (datetime)
+PersonGenderIdentity (picklist)
+Preferred_Contact_Method__c (picklist)
+Northgate_Role__c (multipicklist)
+Background_Check_Status__c (picklist)
+Background_Check_Cleared_On__c (date)
+Mentor_Status__c (picklist)
+Referral_Source__c (string)
+Legacy_Key__c (string)

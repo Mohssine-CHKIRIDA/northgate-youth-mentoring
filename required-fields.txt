@@ -1,0 +1,40 @@
+== Benefit (required, createable) ==
+Name (string)
+BenefitTypeId (reference) -> BenefitType
+
+== BenefitType (required, createable) ==
+Name (string)
+ProcessType (picklist) [Loyalty|PublicSector|ProgramManagement|Education|FinancialAssistance]
+
+== UnitOfMeasure (required, createable) ==
+Name (string)
+UnitCode (string)
+
+== BenefitSchedule (required, createable) ==
+Name (string)
+BenefitId (reference) -> Benefit
+FirstSessionStartDateTime (datetime)
+FirstSessionEndDateTime (datetime)
+DefaultBenefitQuantity (double)
+
+== BenefitSession (required, createable) ==
+Name (string)
+BenefitScheduleId (reference) -> BenefitSchedule
+StartDateTime (datetime)
+EndDateTime (datetime)
+Status (picklist) [Scheduled|Cancelled|Postponed|Completed]
+
+== BenefitAssignment (required, createable) ==
+BenefitId (reference) -> Benefit
+ParentRecordId (reference) -> ApplicationForm|CarePlan|GoalAssignment|IndividualApplication|ProgramEnrollment
+
+== BenefitDisbursement (required, createable) ==
+BenefitAssignmentId (reference) -> BenefitAssignment
+ActualCompletionDate (datetime)
+
+== Program (required, createable) ==
+Name (string)
+
+== ProgramEnrollment (required, createable) ==
+Name (string)
+ProgramId (reference) -> Program

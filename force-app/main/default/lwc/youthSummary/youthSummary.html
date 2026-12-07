@@ -1,0 +1,90 @@
+<template>
+    <lightning-card title="Youth summary" icon-name="standard:account">
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_small">
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template lwc:elseif={hasError}>
+                <p class="slds-text-color_error">{errorText}</p>
+            </template>
+            <template lwc:elseif={notYouth}>
+                <p>This record is not a young person.</p>
+            </template>
+            <template lwc:elseif={isYouth}>
+
+                <p class="slds-text-heading_small">{data.youthName}</p>
+                <p class="slds-text-color_weak">{householdText}</p>
+
+                <h3 class="slds-text-title_caps slds-var-m-top_medium">Guardians</h3>
+                <template lwc:if={hasGuardians}>
+                    <ul>
+                        <template for:each={guardians} for:item="g">
+                            <li key={g.key}>{g.text}</li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p>No guardian on file</p>
+                </template>
+
+                <h3 class="slds-text-title_caps slds-var-m-top_medium">Enrollments</h3>
+                <template lwc:if={hasEnrollments}>
+                    <ul>
+                        <template for:each={enrollments} for:item="e">
+                            <li key={e.key}>
+                                <strong>{e.programName}</strong>
+                                <span class="slds-var-m-left_x-small">{e.detail}</span>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p>Not enrolled</p>
+                </template>
+
+                <h3 class="slds-text-title_caps slds-var-m-top_medium">Mentor</h3>
+                <template lwc:if={hasMentor}>
+                    <p>
+                        <strong>{mentor.mentorName}</strong>
+                        <span class="slds-var-m-left_x-small">{matchedText}</span>
+                    </p>
+                    <p>{lastMeetingText}</p>
+                    <template lwc:if={mentor.flagged}>
+                        <p><span class="slds-badge slds-theme_warning">{flagText}</span></p>
+                    </template>
+                    <template lwc:if={hasMeetings}>
+                        <p class="slds-text-color_weak slds-var-m-top_x-small">Latest meetings</p>
+                        <ul>
+                            <template for:each={meetings} for:item="m">
+                                <li key={m.key}>{m.text}</li>
+                            </template>
+                        </ul>
+                    </template>
+                </template>
+                <template lwc:else>
+                    <p>No current mentor</p>
+                </template>
+
+                <h3 class="slds-text-title_caps slds-var-m-top_medium">Study Hall this term</h3>
+                <template lwc:if={hasStudyHallData}>
+                    <template lwc:if={notRegisteredNote}>
+                        <p><span class="slds-badge">{notRegisteredNote}</span></p>
+                    </template>
+                    <p>{cameLastText}</p>
+                    <p>{attendanceText}</p>
+                    <p class="slds-text-color_weak">Recent Saturdays</p>
+                    <ul>
+                        <template for:each={recentDates} for:item="d">
+                            <li key={d.key}>{d.text}</li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p>No attendance this term</p>
+                </template>
+
+            </template>
+        </div>
+    </lightning-card>
+</template>

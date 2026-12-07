@@ -1,0 +1,24 @@
+# Case material and client data: never commit
+*.csv
+*.xlsx
+*.pdf
+*.docx
+SOW*
+*kickoff*
+*Kickoff*
+*Mentor Match Sheet*
+describe-output.txt
+required-fields.txt
+handoff-summary-and-next-steps.md
+scope-and-assumptions.md
+final-build-plan*.md
+write-up-draft.md
+load/
+
+# Salesforce tooling
+.sfdx/
+.sf/
+node_modules/
+.localdevserver/
+.vscode/settings.json
+**/.eslintrc.json
